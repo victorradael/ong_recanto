@@ -1,4 +1,5 @@
 import styled from 'styled-components';
+import { Link } from 'react-router-dom';
 import theme from '../../utils/theme';
 
 export const Content = styled.div`
@@ -207,15 +208,16 @@ export const PixBtn = styled.button`
   }
 `;
 
-export const WhatsappBtn = styled.a`
+export const SecondaryLink = styled(Link)`
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  background: ${theme.colors.whatsapp};
+  background: transparent;
   color: ${theme.colors.whiteText};
+  border: 2px solid ${theme.colors.whiteText};
   text-decoration: none;
   border-radius: 2rem;
-  padding: 0.8rem 1.6rem;
+  padding: calc(0.8rem - 2px) calc(1.6rem - 2px);
   font-size: 0.95rem;
   font-weight: 700;
   transition: background 0.2s, transform 0.15s;
@@ -225,12 +227,12 @@ export const WhatsappBtn = styled.a`
   }
 
   &:hover {
-    background: ${theme.colors.whatsappHover};
+    background: rgba(255, 255, 255, 0.12);
     transform: translateY(-1px);
   }
 
   &:focus-visible {
-    outline: 3px solid ${theme.colors.whatsapp};
+    outline: 3px solid ${theme.colors.primary};
     outline-offset: 3px;
   }
 `;

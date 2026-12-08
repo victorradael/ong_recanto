@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { FaWhatsapp, FaHandHoldingHeart, FaBox, FaHeart } from 'react-icons/fa';
+import { FaInstagram, FaEnvelope, FaHandHoldingHeart, FaBox, FaHeart } from 'react-icons/fa';
 
 import pixLogo from '../../assets/pixLogo.png';
 import Layout from '../../components/Layout';
@@ -18,11 +18,13 @@ import {
   BankRow,
   ItemsList,
   VolunteerCard,
+  VolunteerLinks,
   VolunteerLink,
 } from './styles';
 
 const PIX_KEY = '16928787000196';
-const WHATSAPP_URL = 'https://wa.me/5531984912135';
+const INSTAGRAM_URL = 'https://www.instagram.com/ong.recanto/';
+const EMAIL_URL = 'mailto:ongrecantodosanimais@gmail.com';
 
 const HowToHelp: React.FC = () => {
   const [copied, setCopied] = useState(false);
@@ -81,10 +83,13 @@ const HowToHelp: React.FC = () => {
         <HelpSection>
           <SectionTitle>Transferência bancária</SectionTitle>
           <BankCard>
-            <BankRow><span>Banco</span><strong>Banco do Brasil</strong></BankRow>
-            <BankRow><span>Agência</span><strong>2372-8</strong></BankRow>
-            <BankRow><span>Conta corrente</span><strong>24695-6</strong></BankRow>
-            <BankRow><span>Titular</span><strong>Recanto dos Animais</strong></BankRow>
+            <BankRow>
+              <span>Banco</span>
+              <strong>748 - Banco Cooperativo Sicredi S.A. (Bansicredi)</strong>
+            </BankRow>
+            <BankRow><span>Agência</span><strong>0179</strong></BankRow>
+            <BankRow><span>Conta</span><strong>81727-7</strong></BankRow>
+            <BankRow><span>Razão social</span><strong>RECANTO DOS ANIMAIS</strong></BankRow>
             <BankRow><span>CNPJ</span><strong>16.928.787/0001-96</strong></BankRow>
           </BankCard>
         </HelpSection>
@@ -96,8 +101,8 @@ const HowToHelp: React.FC = () => {
             Doação de itens
           </SectionTitle>
           <p>
-            Você também pode contribuir com itens. Entre em contato pelo WhatsApp
-            para combinar a entrega:
+            Você também pode contribuir com itens. Entre em contato pelo Instagram
+            ou e-mail para combinar a entrega:
           </p>
           <ItemsList>
             <li>Roupas e calçados em bom estado — para o nosso bazar</li>
@@ -119,14 +124,20 @@ const HowToHelp: React.FC = () => {
               acolher animais como lar temporário, ajudar em eventos, divulgar nas redes
               sociais e muito mais. Fale com a gente:
             </p>
-            <VolunteerLink
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <FaWhatsapp aria-hidden="true" />
-              Falar no WhatsApp
-            </VolunteerLink>
+            <VolunteerLinks>
+              <VolunteerLink
+                href={INSTAGRAM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <FaInstagram aria-hidden="true" />
+                Instagram
+              </VolunteerLink>
+              <VolunteerLink href={EMAIL_URL}>
+                <FaEnvelope aria-hidden="true" />
+                E-mail
+              </VolunteerLink>
+            </VolunteerLinks>
           </VolunteerCard>
         </HelpSection>
       </Content>
