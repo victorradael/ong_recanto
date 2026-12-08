@@ -64,15 +64,15 @@ export const Github = styled.a`
       pointer-events: none;
     }
 
-    background-image: linear-gradient(to right, ${theme.colors.accent}, ${theme.colors.primary});
-    background-image: -webkit-linear-gradient(to right, ${theme.colors.accent}, ${theme.colors.primary});
+    background-image: linear-gradient(to right, ${theme.colors.primaryText}, ${theme.colors.ink});
+    background-image: -webkit-linear-gradient(to right, ${theme.colors.primaryText}, ${theme.colors.ink});
     background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 
     svg {
-      background-image: linear-gradient(to right, ${theme.colors.accent}, ${theme.colors.primary});
-      background-image: -webkit-linear-gradient(to right, ${theme.colors.accent}, ${theme.colors.primary});
+      background-image: linear-gradient(to right, ${theme.colors.primaryText}, ${theme.colors.ink});
+      background-image: -webkit-linear-gradient(to right, ${theme.colors.primaryText}, ${theme.colors.ink});
     }
   }
 
@@ -98,8 +98,8 @@ export const CopyRight = styled.footer`
   }
 
   &:hover {
-    background-image: linear-gradient(to right, ${theme.colors.primary}, ${theme.colors.accent});
-    background-image: -webkit-linear-gradient(to right, ${theme.colors.primary}, ${theme.colors.accent});
+    background-image: linear-gradient(to right, ${theme.colors.ink}, ${theme.colors.primaryText});
+    background-image: -webkit-linear-gradient(to right, ${theme.colors.ink}, ${theme.colors.primaryText});
     background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
