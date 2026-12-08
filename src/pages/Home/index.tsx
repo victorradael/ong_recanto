@@ -4,7 +4,6 @@ import theme from '../../utils/theme';
 import {
   FaInstagram,
   FaFacebookSquare,
-  FaWhatsapp,
   FaEnvelope,
   FaPaw,
   FaSyringe,
@@ -70,7 +69,6 @@ import {
 } from './styles';
 
 const PIX_KEY = '16928787000196';
-const WHATSAPP_URL = 'https://wa.me/5531984912135';
 
 const galleryImages = [
   { src: Image7, alt: 'Animal resgatado pela ONG Recanto dos Animais sendo cuidado por voluntária' },
@@ -148,12 +146,8 @@ const Home: React.FC = () => {
               Copiar chave Pix
               {copied && <CopyFeedback>Copiado!</CopyFeedback>}
             </PrimaryBtn>
-            <SecondaryBtn
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <FaWhatsapp aria-hidden="true" />
+            <SecondaryBtn as={Link} to="/ajudar">
+              <FaHeart aria-hidden="true" />
               Quero ser voluntário
             </SecondaryBtn>
           </HeroActions>
@@ -222,7 +216,7 @@ const Home: React.FC = () => {
               <PixCopyBtn onClick={copyPix} aria-live="polite">
                 16.928.787/0001-96{copied && ' ✓'}
               </PixCopyBtn>
-              ) ou conta Banco do Brasil AG 2372-8 CC 24695-6.
+              ) ou conta Sicredi (748) AG 0179 Conta 81727-7.
             </p>
           </StepCard>
           <StepCard>
@@ -237,8 +231,8 @@ const Home: React.FC = () => {
             <StepNumber>3</StepNumber>
             <h3>Voluntarie-se</h3>
             <p>
-              Ajude com seu tempo, habilidades ou divulgação. Entre em contato
-              pelo WhatsApp.
+              Ajude com seu tempo, habilidades ou divulgação. Fale com a gente
+              pelo Instagram ou e-mail.
             </p>
           </StepCard>
         </StepsGrid>
@@ -308,14 +302,6 @@ const Home: React.FC = () => {
       <ContactsSection>
         <SectionTitle $light>Fale com a gente</SectionTitle>
         <nav aria-label="Links de contato">
-          <ContactLink
-            href={WHATSAPP_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <FaWhatsapp aria-hidden="true" />
-            WhatsApp
-          </ContactLink>
           <ContactLink
             href="mailto:ongrecantodosanimais@gmail.com"
           >

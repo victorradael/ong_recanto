@@ -12,8 +12,6 @@ export default {
     surfaceTint: '#F0FBFC',          // fundos suaves
     border: '#E0E0E0',
     whiteText: '#F7F7F7',            // só sobre fundos escuros (ink)
-    whatsapp: '#128C4A',
-    whatsappHover: '#0E6F3A',
     secondaryBackgroundGlass: 'rgba(100%,37%,63%, 0.75)',
   },
   breakpoints: {

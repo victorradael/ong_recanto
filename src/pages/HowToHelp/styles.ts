@@ -166,6 +166,7 @@ export const BankRow = styled.div`
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 1rem;
   padding: 0.7rem 1.2rem;
   border-bottom: 1px solid #f0f0f0;
 
@@ -174,6 +175,7 @@ export const BankRow = styled.div`
   }
 
   span {
+    flex-shrink: 0;
     font-size: 0.9rem;
     color: #666;
   }
@@ -181,6 +183,7 @@ export const BankRow = styled.div`
   strong {
     font-size: 0.95rem;
     color: #222;
+    text-align: right;
   }
 `;
 
@@ -224,12 +227,18 @@ export const VolunteerCard = styled.div`
   }
 `;
 
+export const VolunteerLinks = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+`;
+
 export const VolunteerLink = styled.a`
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  background: ${theme.colors.whatsapp};
-  color: ${theme.colors.whiteText};
+  background: ${theme.colors.primary};
+  color: ${theme.colors.ink};
   text-decoration: none;
   padding: 0.7rem 1.5rem;
   border-radius: 2rem;
@@ -242,12 +251,12 @@ export const VolunteerLink = styled.a`
   }
 
   &:hover {
-    background: ${theme.colors.whatsappHover};
+    background: ${theme.colors.primaryDark};
     transform: translateY(-1px);
   }
 
   &:focus-visible {
-    outline: 3px solid ${theme.colors.whatsapp};
+    outline: 3px solid ${theme.colors.primaryText};
     outline-offset: 3px;
   }
 `;

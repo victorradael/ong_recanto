@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { FaChevronDown, FaWhatsapp } from 'react-icons/fa';
+import { FaChevronDown, FaHandHoldingHeart } from 'react-icons/fa';
 
 import pixLogo from '../../assets/pixLogo.png';
 import Layout from '../../components/Layout';
@@ -17,12 +17,11 @@ import {
   CtaTitle,
   CtaActions,
   PixBtn,
-  WhatsappBtn,
+  SecondaryLink,
   Disclaimer,
 } from './styles';
 
 const PIX_KEY = '16928787000196';
-const WHATSAPP_URL = 'https://wa.me/5531984912135';
 
 interface FaqItem {
   id: string;
@@ -121,7 +120,7 @@ const faq: FaqItem[] = [
       <p>
         Suas doações financiam diretamente os mutirões de castração da Recanto.
         Você pode contribuir via Pix (CNPJ 16.928.787/0001-96) ou transferência
-        para o Banco do Brasil AG 2372-8 CC 24695-6. Cada cirurgia financiada
+        para o Sicredi (748) AG 0179 Conta 81727-7. Cada cirurgia financiada
         significa um animal a menos nas ruas.
       </p>
     ),
@@ -211,14 +210,10 @@ const WhyCastrate: React.FC = () => {
               <img src={pixLogo} alt="" aria-hidden="true" />
               {copied ? 'Chave copiada!' : 'Copiar chave Pix'}
             </PixBtn>
-            <WhatsappBtn
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <FaWhatsapp aria-hidden="true" />
-              Falar no WhatsApp
-            </WhatsappBtn>
+            <SecondaryLink to="/ajudar">
+              <FaHandHoldingHeart aria-hidden="true" />
+              Ver formas de ajudar
+            </SecondaryLink>
           </CtaActions>
         </CtaSection>
       </Content>
