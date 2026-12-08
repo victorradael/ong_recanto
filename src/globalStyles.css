@@ -20,7 +20,7 @@ body {
 * {
   box-sizing: border-box;
   scrollbar-width: thin;
-  scrollbar-color: #FF5FA0 #00E8FF; /* accent on primary */
+  scrollbar-color: #006C8C #00E8FF; /* primaryText on primary */
 }
 
 /* Works on Chrome, Edge, and Safari */
@@ -33,7 +33,7 @@ body {
 }
 
 *::-webkit-scrollbar-thumb {
-  background-color: #FF5FA0; /* accent */
+  background-color: #006C8C; /* primaryText */
   border-radius: 20px;
   border: 3px solid #00E8FF; /* primary */
 }
