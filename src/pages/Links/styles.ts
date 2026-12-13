@@ -6,14 +6,11 @@ export const Content = styled.div`
   flex-direction: column;
   flex: 1;
   width: 100%;
-  min-height: 100%;
-  justify-content: flex-start;
   align-items: center;
-  margin-top: 2rem;
-  padding: 0 1rem;
+  margin: 1rem 0 4rem;
+  padding: 0 1.5rem;
 
-  @media (min-width: ${theme.breakpoints.desktop}) {
-    margin-top: 13rem;
-    padding: 0 4rem;
+  @media (min-width: ${theme.breakpoints.tablet}) {
+    padding: 0 2rem;
   }
 `;

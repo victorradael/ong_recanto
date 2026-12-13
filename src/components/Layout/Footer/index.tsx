@@ -1,19 +1,18 @@
 import React from 'react';
+import { FaHeart } from 'react-icons/fa';
 
-import { Container, Content, CopyRight } from './styles';
+import { Container, Content, Tagline, CopyRight } from './styles';
 
 const Footer: React.FC = () => {
   return (
     <Container>
       <Content>
-        {/* <Github href="https://github.com/victorradael" target="_blank" rel="noopener noreferrer">
-          <p>Desenvolvido por Victor Radael</p>
-          <FaGithub size="1.2rem" />
-        </Github> */}
-        <CopyRight color="#fff">
-          &copy;
-          {new Date().getFullYear()} ONG Recanto dos Animais. Todos os diretios
-          reservados.
+        <Tagline>
+          Feito com <FaHeart role="img" aria-label="amor" /> por voluntários
+        </Tagline>
+        <CopyRight>
+          &copy; {new Date().getFullYear()} ONG Recanto dos Animais. Todos os
+          direitos reservados.
         </CopyRight>
       </Content>
     </Container>

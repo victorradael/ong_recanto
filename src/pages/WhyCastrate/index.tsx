@@ -5,15 +5,15 @@ import pixLogo from '../../assets/pixLogo.png';
 import Layout from '../../components/Layout';
 import {
   Content,
-  PageTitle,
-  Lead,
   TocList,
   TocItem,
   AccordionList,
   AccordionItem,
   AccordionButton,
+  QuestionNumber,
   AccordionPanel,
   CtaSection,
+  CtaTexture,
   CtaTitle,
   CtaActions,
   PixBtn,
@@ -148,13 +148,12 @@ const WhyCastrate: React.FC = () => {
   };
 
   return (
-    <Layout>
+    <Layout
+      eyebrow="Castração"
+      title="Por que castrar?"
+      lead="Castrar é um dos atos mais responsáveis que um tutor pode fazer — e um dos mais eficazes para reduzir o abandono. Tire suas dúvidas abaixo."
+    >
       <Content>
-        <PageTitle>Por que castrar?</PageTitle>
-        <Lead>
-          Castrar é um dos atos mais responsáveis que um tutor pode fazer — e um
-          dos mais eficazes para reduzir o abandono. Tire suas dúvidas abaixo.
-        </Lead>
 
         <TocList aria-label="Ir para a pergunta">
           {faq.map((item) => (
@@ -167,7 +166,7 @@ const WhyCastrate: React.FC = () => {
         </TocList>
 
         <AccordionList>
-          {faq.map((item) => {
+          {faq.map((item, index) => {
             const isOpen = openId === item.id;
             return (
               <AccordionItem key={item.id} id={item.id}>
@@ -177,7 +176,8 @@ const WhyCastrate: React.FC = () => {
                   onClick={() => toggle(item.id)}
                   $open={isOpen}
                 >
-                  {item.question}
+                  <QuestionNumber aria-hidden="true">{index + 1}</QuestionNumber>
+                  <span>{item.question}</span>
                   <FaChevronDown aria-hidden="true" />
                 </AccordionButton>
                 <AccordionPanel
@@ -200,6 +200,7 @@ const WhyCastrate: React.FC = () => {
         </Disclaimer>
 
         <CtaSection>
+          <CtaTexture aria-hidden="true" />
           <CtaTitle>Ajude a custear uma castração</CtaTitle>
           <p>
             Cada doação financia diretamente nossos mutirões de castração em

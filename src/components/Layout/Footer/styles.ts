@@ -1,108 +1,58 @@
 import styled from 'styled-components';
 import theme from '../../../utils/theme';
+import { pawTextureDark } from '../../../utils/brand';
 
 export const Container = styled.footer`
-  background: ${theme.colors.primary};
+  position: relative;
+  overflow: hidden;
   display: flex;
-  box-sizing: border-box;
   justify-content: center;
-  align-items: center;
   width: 100%;
-  padding: 2rem 0;
+  background: ${theme.colors.ink};
+  border-top: 4px solid ${theme.colors.secondary};
+  padding: 2.5rem 1rem;
   /* iPhone home indicator / safe area */
-  padding-bottom: max(2rem, env(safe-area-inset-bottom));
+  padding-bottom: max(2.5rem, env(safe-area-inset-bottom));
 
-  @media (min-width: ${theme.breakpoints.tablet}) {
-    padding: 4rem 0 max(0.3rem, env(safe-area-inset-bottom));
+  &::before {
+    content: '';
+    ${pawTextureDark}
   }
 `;
 
 export const Content = styled.div`
+  position: relative;
+  z-index: 1;
   width: 100%;
   max-width: 1080px;
   display: flex;
   flex-direction: column;
-  justify-content: center;
   align-items: center;
-  position: relative;
+  gap: 0.6rem;
+  text-align: center;
 `;
 
-export const Github = styled.a`
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  text-decoration: none;
-  padding: 0.3rem 1rem;
-  border-radius: 0.5rem;
-  margin-bottom: 2rem;
-  color: ${theme.colors.ink};
-
-  p {
-    margin: 0;
-    margin-right: 0.4rem;
-    font-weight: 700;
-    max-width: 0rem;
-    max-height: 0rem;
-    overflow: hidden;
-    transition: max-width 1s ease-in-out;
-    font-size: 0.8rem;
-
-    @media (min-width: ${theme.breakpoints.tablet}) {
-        font-size: 1rem;
-    }
-  }
-
-  transition: color 1s;
+export const Tagline = styled.p`
+  margin: 0;
+  font-family: ${theme.fonts.heading};
+  font-weight: 500;
+  font-size: 1.1rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: ${theme.colors.secondary};
 
   svg {
-    border-radius: 50%;
-  }
-
-  &:hover {
-    p {
-      max-width: 20rem;
-      max-height: 1rem;
-      pointer-events: none;
-    }
-
-    background-image: linear-gradient(to right, ${theme.colors.primaryText}, ${theme.colors.ink});
-    background-image: -webkit-linear-gradient(to right, ${theme.colors.primaryText}, ${theme.colors.ink});
-    background-clip: text;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-
-    svg {
-      background-image: linear-gradient(to right, ${theme.colors.primaryText}, ${theme.colors.ink});
-      background-image: -webkit-linear-gradient(to right, ${theme.colors.primaryText}, ${theme.colors.ink});
-    }
-  }
-
-  @media (min-width: ${theme.breakpoints.desktop}) {
-     /* Original design had absolute positioning, but flex column is safer */
+    color: #E0565E; /* coração da logo, clareado p/ contraste sobre ink */
+    vertical-align: -0.1em;
   }
 `;
 
-export const CopyRight = styled.footer`
-  color: ${theme.colors.ink};
-  font-weight: bold;
-  transition: 0.5s;
-  font-size: 0.7rem;
-  text-align: center;
-  padding: 0 1rem;
+export const CopyRight = styled.p`
+  margin: 0;
+  font-size: 0.8rem;
+  color: rgba(247, 247, 247, 0.7);
 
   @media (min-width: ${theme.breakpoints.tablet}) {
-    font-size: 0.85rem;
-  }
-
-  @media (min-width: ${theme.breakpoints.desktop}) {
-    font-size: 1rem;
-  }
-
-  &:hover {
-    background-image: linear-gradient(to right, ${theme.colors.ink}, ${theme.colors.primaryText});
-    background-image: -webkit-linear-gradient(to right, ${theme.colors.ink}, ${theme.colors.primaryText});
-    background-clip: text;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    font-size: 0.9rem;
   }
 `;

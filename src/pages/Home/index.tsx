@@ -30,11 +30,13 @@ import Image21 from '../../assets/images/21.jpeg';
 import PixLogo from '../../assets/pixLogo.png';
 import LogoImage from '../../assets/logo.svg';
 import VideoFacade from '../../components/VideoFacade';
+import PawTrail from '../../components/PawTrail';
 import Footer from '../../components/Layout/Footer';
 
 import {
   PageWrapper,
   HeroSection,
+  HeroTexture,
   HeroLogoWrapper,
   HeroLogo,
   HeroOrgName,
@@ -48,6 +50,7 @@ import {
   TrustItem,
   Section,
   SectionTitle,
+  SectionLead,
   DonationGrid,
   DonationCard,
   StepsGrid,
@@ -128,6 +131,7 @@ const Home: React.FC = () => {
     <PageWrapper>
       {/* Hero */}
       <HeroSection>
+        <HeroTexture aria-hidden="true" />
         <HeroContent>
           <HeroLogoWrapper>
             <HeroLogo src={LogoImage} alt="ONG Recanto dos Animais" />
@@ -176,10 +180,10 @@ const Home: React.FC = () => {
 
       {/* Where does the donation go */}
       <Section>
-        <SectionTitle>Para onde vai sua doação</SectionTitle>
-        <p style={{ textAlign: 'center', maxWidth: '600px', margin: '0 auto 2rem' }}>
+        <SectionTitle><span>Para onde vai sua doação</span></SectionTitle>
+        <SectionLead>
           Cada real doado é convertido diretamente em cuidado. Sem intermediários, sem desvios.
-        </p>
+        </SectionLead>
         <DonationGrid>
           <DonationCard>
             <FaHospital aria-hidden="true" />
@@ -206,7 +210,7 @@ const Home: React.FC = () => {
 
       {/* How to help in 3 steps */}
       <Section $alt>
-        <SectionTitle>Como ajudar em 3 passos</SectionTitle>
+        <SectionTitle><span>Como ajudar em 3 passos</span></SectionTitle>
         <StepsGrid>
           <StepCard>
             <StepNumber>1</StepNumber>
@@ -245,7 +249,7 @@ const Home: React.FC = () => {
 
       {/* Gallery */}
       <Section>
-        <SectionTitle>Galeria</SectionTitle>
+        <SectionTitle><span>Galeria</span></SectionTitle>
         <GalleryGrid>
           {galleryImages.map((img, i) => (
             <GalleryItem
@@ -284,7 +288,7 @@ const Home: React.FC = () => {
 
       {/* Featured video */}
       <Section $alt>
-        <SectionTitle>Veja quem apoia a Recanto</SectionTitle>
+        <SectionTitle><span>Veja quem apoia a Recanto</span></SectionTitle>
         <VideoWrapper>
           <VideoFacade
             videoId="J1mCHyRHW6U"
@@ -300,7 +304,8 @@ const Home: React.FC = () => {
 
       {/* Contacts */}
       <ContactsSection>
-        <SectionTitle $light>Fale com a gente</SectionTitle>
+        <PawTrail light />
+        <SectionTitle $light><span>Fale com a gente</span></SectionTitle>
         <nav aria-label="Links de contato">
           <ContactLink
             href="mailto:ongrecantodosanimais@gmail.com"

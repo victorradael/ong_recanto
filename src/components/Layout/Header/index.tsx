@@ -1,32 +1,48 @@
 import React from 'react';
+import { FaPaw } from 'react-icons/fa';
 import LogoImage from '../../../assets/logo.svg';
 
-import { Container, TopBar, Logo, Strong } from './styles';
+import {
+  Container,
+  Texture,
+  Inner,
+  Text,
+  Eyebrow,
+  Title,
+  Lead,
+  LogoBadge,
+  Logo,
+  Wave,
+} from './styles';
 
-const Dashboard: React.FC = () => {
+interface IHeader {
+  eyebrow: string;
+  title: string;
+  lead?: React.ReactNode;
+}
+
+const Header: React.FC<IHeader> = ({ eyebrow, title, lead }) => {
   return (
     <Container>
-      <TopBar>
-        <Logo src={LogoImage} alt="Logo da ONG Recanto dos Animais" />
-        <h1>
-          <span>
-            <strong>Olá!</strong>
-          </span>
-          <br />
-          <br />
-          <span>
-            Somos um grupo de voluntários unidos por um sentimento em comum:
-            <Strong> amor aos animais.</Strong>
-          </span>
-          <br />
-          <br />
-          <span>
-            <Strong>Junte-se a nós nesta causa!</Strong>
-          </span>
-        </h1>
-      </TopBar>
+      <Texture aria-hidden="true" />
+      <Inner>
+        <Text>
+          <Eyebrow>
+            <FaPaw aria-hidden="true" />
+            {eyebrow}
+          </Eyebrow>
+          <Title>{title}</Title>
+          {lead && <Lead>{lead}</Lead>}
+        </Text>
+        <LogoBadge aria-hidden="true">
+          <Logo src={LogoImage} alt="" />
+        </LogoBadge>
+      </Inner>
+      <Wave viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 48 C 240 88 480 8 720 40 S 1200 84 1440 32 L 1440 80 L 0 80 Z" />
+      </Wave>
     </Container>
   );
 };
 
-export default Dashboard;
+export default Header;

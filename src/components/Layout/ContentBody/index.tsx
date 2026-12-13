@@ -1,6 +1,6 @@
 import React, { ReactNode } from 'react';
 
-import { Container, PaperTransparent, Content } from './styles';
+import { Container, Content } from './styles';
 
 interface IContent {
   content: ReactNode;
@@ -9,9 +9,7 @@ interface IContent {
 const ContentBody: React.FC<IContent> = ({ content }) => {
   return (
     <Container>
-      <PaperTransparent>
-        <Content>{content}</Content>
-      </PaperTransparent>
+      <Content>{content}</Content>
     </Container>
   );
 };

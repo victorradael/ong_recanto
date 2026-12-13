@@ -1,5 +1,14 @@
 import styled, { css, keyframes } from 'styled-components';
 import theme from '../../utils/theme';
+import {
+  blobRadius,
+  brandButton,
+  brandCard,
+  brandHeading,
+  pawTextureCanvas,
+  pawTextureDark,
+  pawTextureHero,
+} from '../../utils/brand';
 
 export const PageWrapper = styled.div`
   display: flex;
@@ -60,6 +69,10 @@ export const HeroSection = styled.section`
   }
 `;
 
+export const HeroTexture = styled.div`
+  ${pawTextureHero}
+`;
+
 export const HeroLogoWrapper = styled.div`
   position: relative;
   display: flex;
@@ -106,13 +119,14 @@ export const HeroLogo = styled.img`
 `;
 
 export const HeroOrgName = styled.p`
-  font-size: clamp(1rem, 2.8vw, 1.35rem);
-  font-weight: 800;
-  letter-spacing: 0.1em;
+  font-family: ${theme.fonts.heading};
+  font-size: clamp(1.05rem, 2.8vw, 1.4rem);
+  font-weight: 600;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: ${theme.colors.primary};
+  color: ${theme.colors.secondary};
   margin: 0 0 1.5rem;
-  text-shadow: 0 0 1.5rem rgba(0, 232, 255, 0.5);
+  text-shadow: 0 0 1.5rem rgba(255, 240, 57, 0.35);
 `;
 
 export const HeroContent = styled.div`
@@ -125,9 +139,11 @@ export const HeroContent = styled.div`
 `;
 
 export const HeroHeadline = styled.h1`
-  font-size: clamp(1.5rem, 4.5vw, 2.6rem);
+  font-family: ${theme.fonts.heading};
+  font-size: clamp(1.8rem, 5.5vw, 3.2rem);
   font-weight: 700;
-  line-height: 1.25;
+  text-transform: uppercase;
+  line-height: 1.15;
   margin: 0 0 1rem;
 `;
 
@@ -146,33 +162,18 @@ export const HeroActions = styled.div`
 `;
 
 export const PrimaryBtn = styled.button`
+  ${brandButton}
   position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  background: ${theme.colors.primary};
-  color: ${theme.colors.ink};
-  border: none;
-  border-radius: 2rem;
   padding: 0.9rem 2rem;
   font-size: 1.05rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: background 0.2s, transform 0.15s;
 
   img {
     height: 1.4rem;
     object-fit: contain;
   }
 
-  &:hover {
-    background: ${theme.colors.primaryDark};
-    transform: translateY(-1px);
-  }
-
   &:focus-visible {
-    outline: 3px solid #fff;
-    outline-offset: 3px;
+    outline-color: #fff;
   }
 `;
 
@@ -200,7 +201,7 @@ export const SecondaryBtn = styled.a`
   }
 
   &:focus-visible {
-    outline: 3px solid ${theme.colors.primary};
+    outline: 3px solid ${theme.colors.secondary};
     outline-offset: 3px;
   }
 `;
@@ -211,7 +212,7 @@ export const CopyFeedback = styled.span`
   left: 50%;
   transform: translateX(-50%);
   background: #000;
-  color: ${theme.colors.primary};
+  color: ${theme.colors.secondary};
   font-size: 0.8rem;
   font-weight: 500;
   padding: 0.3rem 0.7rem;
@@ -226,17 +227,22 @@ export const TrustBar = styled.div`
   flex-wrap: wrap;
   justify-content: center;
   gap: 0.5rem 2rem;
-  background: ${theme.colors.primary};
+  background: ${theme.colors.secondary};
+  border-top: 2px solid ${theme.colors.brown};
+  border-bottom: 2px solid ${theme.colors.brown};
   padding: 1rem 1.5rem;
 `;
 
 export const TrustItem = styled.span`
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  font-weight: 700;
-  font-size: 0.9rem;
-  color: ${theme.colors.ink};
+  gap: 0.45rem;
+  font-family: ${theme.fonts.heading};
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: ${theme.colors.brown};
 
   svg {
     font-size: 1rem;
@@ -247,9 +253,28 @@ export const TrustItem = styled.span`
 interface SectionProps {
   $alt?: boolean;
 }
+/* Seções alternadas: creme liso / creme com patinhas kraft nas laterais */
 export const Section = styled.section<SectionProps>`
+  position: relative;
   padding: 3.5rem 1.5rem;
-  background: ${({ $alt }) => ($alt ? theme.colors.surfaceTint : theme.colors.surface)};
+  background: ${theme.colors.cream};
+
+  ${({ $alt }) =>
+    $alt &&
+    css`
+      border-top: 1px solid ${theme.colors.brownSoft};
+      border-bottom: 1px solid ${theme.colors.brownSoft};
+
+      &::before {
+        content: '';
+        ${pawTextureCanvas}
+      }
+
+      > * {
+        position: relative;
+        z-index: 1;
+      }
+    `}
 
   @media (min-width: ${theme.breakpoints.tablet}) {
     padding: 4rem 3rem;
@@ -264,11 +289,41 @@ interface TitleProps {
   $light?: boolean;
 }
 export const SectionTitle = styled.h2<TitleProps>`
+  ${brandHeading}
   text-align: center;
-  font-size: clamp(1.4rem, 4vw, 2rem);
-  font-weight: 700;
+  font-size: clamp(1.7rem, 4.5vw, 2.4rem);
   margin: 0 0 1.5rem;
-  color: ${({ $light }) => ($light ? theme.colors.whiteText : theme.colors.ink)};
+
+  ${({ $light }) =>
+    $light &&
+    css`
+      color: ${theme.colors.secondary};
+
+      > span {
+        background: none;
+      }
+    `}
+`;
+
+export const SectionLead = styled.p`
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto 2rem;
+  line-height: 1.6;
+  color: ${theme.colors.inkSoft};
+`;
+
+/* ícone dentro de uma mancha amarela (forma da logo) */
+const iconBlob = css`
+  display: inline-block;
+  box-sizing: content-box;
+  width: 1.8rem;
+  height: 1.8rem;
+  padding: 0.8rem;
+  border-radius: ${blobRadius};
+  background: ${theme.colors.secondary};
+  border: 2px solid ${theme.colors.brown};
+  color: ${theme.colors.brown};
 `;
 
 /* ── Donation cards ─────────────────────────────────────────────────────── */
@@ -289,21 +344,22 @@ export const DonationGrid = styled.div`
 `;
 
 export const DonationCard = styled.div`
-  background: ${theme.colors.surface};
-  border-radius: 1rem;
-  padding: 1.5rem;
+  ${brandCard}
+  padding: 1.6rem 1.4rem;
   text-align: center;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.07);
 
-  svg {
-    font-size: 2rem;
-    color: ${theme.colors.primaryText};
-    margin-bottom: 0.8rem;
+  > svg {
+    ${iconBlob}
+    margin-bottom: 1rem;
   }
 
   h3 {
-    font-size: 1rem;
-    font-weight: 700;
+    font-family: ${theme.fonts.heading};
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: ${theme.colors.brown};
     margin: 0 0 0.5rem;
   }
 
@@ -311,7 +367,7 @@ export const DonationCard = styled.div`
     font-size: 0.9rem;
     line-height: 1.5;
     margin: 0;
-    color: #555;
+    color: ${theme.colors.inkSoft};
   }
 `;
 
@@ -329,34 +385,38 @@ export const StepsGrid = styled.div`
 `;
 
 export const StepCard = styled.div`
-  background: ${theme.colors.surface};
-  border-radius: 1rem;
+  ${brandCard}
   padding: 2rem 1.5rem;
   text-align: center;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.07);
 
   h3 {
-    font-size: 1.1rem;
-    font-weight: 700;
-    margin: 0.6rem 0 0.5rem;
+    font-family: ${theme.fonts.heading};
+    font-size: 1.35rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: ${theme.colors.brown};
+    margin: 0.8rem 0 0.5rem;
   }
 
   p {
     font-size: 0.95rem;
     line-height: 1.6;
     margin: 0;
-    color: #444;
+    color: ${theme.colors.inkSoft};
   }
 `;
 
 export const StepNumber = styled.div`
-  width: 3rem;
-  height: 3rem;
-  border-radius: 50%;
-  background: ${theme.colors.primary};
-  color: ${theme.colors.ink};
+  width: 3.4rem;
+  height: 3.4rem;
+  border-radius: ${blobRadius};
+  background: ${theme.colors.secondary};
+  border: 2px solid ${theme.colors.brown};
+  box-shadow: 0 4px 0 ${theme.colors.brown};
+  color: ${theme.colors.brown};
+  font-family: ${theme.fonts.heading};
   font-weight: 700;
-  font-size: 1.3rem;
+  font-size: 1.5rem;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -381,8 +441,11 @@ export const GalleryGrid = styled.div`
 `;
 
 export const GalleryItem = styled.div`
-  border-radius: 0.5rem;
+  border-radius: 0.9rem;
+  border: 5px solid ${theme.colors.surface};
+  box-shadow: 0 12px 24px -16px rgba(106, 71, 40, 0.7);
   overflow: hidden;
+  transition: transform 0.3s ease;
   cursor: pointer;
   position: relative;
   /* iOS Safari < 15 fallback */
@@ -393,12 +456,29 @@ export const GalleryItem = styled.div`
   }
 
   &:focus-visible {
-    outline: 3px solid ${theme.colors.primary};
+    outline: 3px solid ${theme.colors.primaryText};
     outline-offset: 2px;
+  }
+
+  &:hover {
+    transform: rotate(-1.5deg);
+  }
+
+  &:nth-child(even):hover {
+    transform: rotate(1.5deg);
   }
 
   &:hover img {
     transform: scale(1.05);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+
+    &:hover,
+    &:nth-child(even):hover {
+      transform: none;
+    }
   }
 `;
 
@@ -514,9 +594,21 @@ export const VideoWrapper = styled.div`
 
 /* ── Contacts section ───────────────────────────────────────────────────── */
 export const ContactsSection = styled.section`
+  position: relative;
+  overflow: hidden;
   background: ${theme.colors.ink};
-  padding: 3rem 1.5rem;
+  padding: 1rem 1.5rem 3.5rem;
   text-align: center;
+
+  &::before {
+    content: '';
+    ${pawTextureDark}
+  }
+
+  > * {
+    position: relative;
+    z-index: 1;
+  }
 
   nav {
     display: flex;
@@ -544,7 +636,8 @@ export const ContactLink = styled.a`
   }
 
   &:hover {
-    background: rgba(0, 232, 255, 0.2);
+    background: ${theme.colors.secondary};
+    color: ${theme.colors.ink};
     transform: translateY(-1px);
   }
 
@@ -564,7 +657,7 @@ export const PixBlock = styled.div`
 export const PixCopyBtn = styled.button`
   background: none;
   border: none;
-  color: ${theme.colors.primary};
+  color: ${theme.colors.primaryText};
   font-weight: 700;
   cursor: pointer;
   padding: 0;

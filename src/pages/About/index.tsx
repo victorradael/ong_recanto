@@ -8,16 +8,23 @@ import Image17 from '../../assets/images/17.jpeg';
 import Image18 from '../../assets/images/18.jpeg';
 import Image19 from '../../assets/images/19.jpeg';
 import Image21 from '../../assets/images/21.jpeg';
+import { FaPaw } from 'react-icons/fa';
 import Layout from '../../components/Layout';
+import PawTrail from '../../components/PawTrail';
 import VideoFacade from '../../components/VideoFacade';
 
 import {
   Content,
   StorySection,
+  Chapter,
+  ChapterMark,
   SectionHeading,
   SliderWrap,
   SliderTrack,
   SupportersSection,
+  SupportersHeading,
+  SupportersLead,
+  SupportersGrid,
   SupporterItem,
   SupporterLabel,
   VideoWrap,
@@ -66,7 +73,11 @@ const About: React.FC = () => {
   const combined = [...sliderImages, ...sliderImages];
 
   return (
-    <Layout>
+    <Layout
+      eyebrow="Sobre nós"
+      title="Nossa história"
+      lead="Desde 2012, um grupo de voluntários de Ouro Branco-MG que se recusou a virar as costas para os animais abandonados."
+    >
       <Content>
         <SliderWrap aria-hidden="true">
           <SliderTrack>
@@ -77,55 +88,74 @@ const About: React.FC = () => {
         </SliderWrap>
 
         <StorySection>
-          <SectionHeading>Nossa história</SectionHeading>
-          <p>
-            Em 2012, um grupo de pessoas de Ouro Branco-MG se recusou a virar as
-            costas para os animais abandonados nas ruas. Sem sede, sem salário e
-            sem apoio do poder público, elas fundaram a ONG Recanto dos Animais
-            com um único propósito: nenhum animal esquecido.
-          </p>
+          <Chapter>
+            <ChapterMark aria-hidden="true">
+              <FaPaw />
+            </ChapterMark>
+            <SectionHeading><span>Como começou</span></SectionHeading>
+            <p>
+              Em 2012, um grupo de pessoas de Ouro Branco-MG se recusou a virar as
+              costas para os animais abandonados nas ruas. Sem sede, sem salário e
+              sem apoio do poder público, elas fundaram a ONG Recanto dos Animais
+              com um único propósito: nenhum animal esquecido.
+            </p>
+          </Chapter>
 
-          <SectionHeading>O que fazemos</SectionHeading>
-          <p>
-            Resgatamos, cuidamos e encontramos lares. No dia a dia, isso significa
-            consultas veterinárias, vacinas, medicações, cirurgias e castração para
-            animais de rua e casos de maus-tratos. Realizamos mutirões de
-            castração, feiras de adoção e ações de educação. Quando necessário,
-            entramos na Justiça para defender animais e o meio ambiente.
-          </p>
-          <p>
-            Os animais que ainda aguardam adoção vivem em lares temporários — casas
-            de voluntários que abrem as portas e bancam do próprio bolso a ração e
-            o banho. As doações cobrem o restante: consultas, remédios e cirurgias.
-          </p>
+          <Chapter>
+            <ChapterMark aria-hidden="true">
+              <FaPaw />
+            </ChapterMark>
+            <SectionHeading><span>O que fazemos</span></SectionHeading>
+            <p>
+              Resgatamos, cuidamos e encontramos lares. No dia a dia, isso significa
+              consultas veterinárias, vacinas, medicações, cirurgias e castração para
+              animais de rua e casos de maus-tratos. Realizamos mutirões de
+              castração, feiras de adoção e ações de educação. Quando necessário,
+              entramos na Justiça para defender animais e o meio ambiente.
+            </p>
+            <p>
+              Os animais que ainda aguardam adoção vivem em lares temporários — casas
+              de voluntários que abrem as portas e bancam do próprio bolso a ração e
+              o banho. As doações cobrem o restante: consultas, remédios e cirurgias.
+            </p>
+          </Chapter>
 
-          <SectionHeading>Nossa independência</SectionHeading>
-          <p>
-            A Recanto não tem vínculo com empresas, clínicas veterinárias ou
-            administração pública. Somos 100% voluntários e dependemos exclusivamente
-            de doações. Isso nos dá liberdade para agir conforme a necessidade do
-            animal — sem agenda corporativa, sem intermediários. Cada real doado
-            vira cuidado veterinário real, de gente que você pode conhecer.
-          </p>
+          <Chapter>
+            <ChapterMark aria-hidden="true">
+              <FaPaw />
+            </ChapterMark>
+            <SectionHeading><span>Nossa independência</span></SectionHeading>
+            <p>
+              A Recanto não tem vínculo com empresas, clínicas veterinárias ou
+              administração pública. Somos 100% voluntários e dependemos exclusivamente
+              de doações. Isso nos dá liberdade para agir conforme a necessidade do
+              animal — sem agenda corporativa, sem intermediários. Cada real doado
+              vira cuidado veterinário real, de gente que você pode conhecer.
+            </p>
+          </Chapter>
         </StorySection>
 
+        <PawTrail />
+
         <SupportersSection>
-          <SectionHeading>Quem apoia a Recanto</SectionHeading>
-          <p style={{ textAlign: 'center', marginBottom: '2rem', color: '#555' }}>
+          <SupportersHeading><span>Quem apoia a Recanto</span></SupportersHeading>
+          <SupportersLead>
             Personalidades que acreditam na nossa causa e ajudam a ampliar nossa
             voz.
-          </p>
-          {supporters.map((s) => (
-            <SupporterItem key={s.videoId}>
-              <VideoWrap>
-                <VideoFacade videoId={s.videoId} title={`Apoio de ${s.name} à ONG Recanto dos Animais`} />
-              </VideoWrap>
-              <SupporterLabel>
-                <strong>{s.name}</strong>
-                <span>{s.description}</span>
-              </SupporterLabel>
-            </SupporterItem>
-          ))}
+          </SupportersLead>
+          <SupportersGrid>
+            {supporters.map((s) => (
+              <SupporterItem key={s.videoId}>
+                <VideoWrap>
+                  <VideoFacade videoId={s.videoId} title={`Apoio de ${s.name} à ONG Recanto dos Animais`} />
+                </VideoWrap>
+                <SupporterLabel>
+                  <strong>{s.name}</strong>
+                  <span>{s.description}</span>
+                </SupporterLabel>
+              </SupporterItem>
+            ))}
+          </SupportersGrid>
         </SupportersSection>
       </Content>
     </Layout>
