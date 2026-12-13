@@ -1,13 +1,21 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { FaInstagram, FaEnvelope, FaHandHoldingHeart, FaBox, FaHeart } from 'react-icons/fa';
+import {
+  FaInstagram,
+  FaEnvelope,
+  FaHandHoldingHeart,
+  FaBox,
+  FaHeart,
+} from 'react-icons/fa';
 
 import pixLogo from '../../assets/pixLogo.png';
 import Layout from '../../components/Layout';
+import PawTrail from '../../components/PawTrail';
 import {
   Content,
-  PageTitle,
   TransparencyBox,
+  HelpGrid,
   HelpSection,
+  StepTag,
   SectionTitle,
   PixCard,
   PixLogo,
@@ -44,102 +52,127 @@ const HowToHelp: React.FC = () => {
   }, []);
 
   return (
-    <Layout>
+    <Layout
+      eyebrow="Como ajudar"
+      title="Sua ajuda vira cuidado"
+      lead="Doe, contribua com itens ou doe seu tempo. Escolha o jeito que cabe em você."
+    >
       <Content>
-        <PageTitle>Como ajudar</PageTitle>
-
         <TransparencyBox>
           <FaHandHoldingHeart aria-hidden="true" />
           <p>
             Cada doação vai direto para consultas veterinárias, vacinas,
             medicações e cirurgias dos animais resgatados. Ração e banho são
-            custeados pelos próprios voluntários. Sem intermediários, sem desvios.
+            custeados pelos próprios voluntários. Sem intermediários, sem
+            desvios.
           </p>
         </TransparencyBox>
 
-        {/* 1 — Pix */}
-        <HelpSection>
-          <SectionTitle>
-            <img src={pixLogo} alt="Pix" aria-hidden="true" />
-            Doe via Pix
-          </SectionTitle>
-          <PixCard>
+        <HelpGrid>
+          {/* 1 — Pix */}
+          <HelpSection $featured>
+            <StepTag>Mais rápido</StepTag>
+            <SectionTitle>
+              <img src={pixLogo} alt="Pix" aria-hidden="true" />
+              Doe via Pix
+            </SectionTitle>
+            <PixCard>
+              <p>
+                Copie a chave abaixo e cole no seu aplicativo de banco. O Pix
+                cai na conta da ONG (CNPJ verificado) em segundos.
+              </p>
+              <PixKey>
+                <PixLogo src={pixLogo} alt="" aria-hidden="true" />
+                <span>CNPJ: 16.928.787/0001-96</span>
+                <CopyBtn onClick={copyPix} aria-live="polite">
+                  {copied ? '✓ Copiado!' : 'Copiar chave'}
+                  {copied && <CopyFeedback aria-hidden="true" />}
+                </CopyBtn>
+              </PixKey>
+            </PixCard>
+          </HelpSection>
+
+          {/* 2 — Transferência */}
+          <HelpSection>
+            <SectionTitle>Transferência bancária</SectionTitle>
+            <BankCard>
+              <BankRow>
+                <span>Banco</span>
+                <strong>
+                  748 - Banco Cooperativo Sicredi S.A. (Bansicredi)
+                </strong>
+              </BankRow>
+              <BankRow>
+                <span>Agência</span>
+                <strong>0179</strong>
+              </BankRow>
+              <BankRow>
+                <span>Conta</span>
+                <strong>81727-7</strong>
+              </BankRow>
+              <BankRow>
+                <span>Razão social</span>
+                <strong>RECANTO DOS ANIMAIS</strong>
+              </BankRow>
+              <BankRow>
+                <span>CNPJ</span>
+                <strong>16.928.787/0001-96</strong>
+              </BankRow>
+            </BankCard>
+          </HelpSection>
+        </HelpGrid>
+
+        <PawTrail />
+
+        <HelpGrid>
+          {/* 3 — Itens */}
+          <HelpSection>
+            <SectionTitle>
+              <FaBox aria-hidden="true" />
+              Doação de itens
+            </SectionTitle>
             <p>
-              Copie a chave abaixo e cole no seu aplicativo de banco. O Pix cai na conta
-              da ONG (CNPJ verificado) em segundos.
+              Você também pode contribuir com itens. Entre em contato pelo
+              Instagram ou e-mail para combinar a entrega:
             </p>
-            <PixKey>
-              <PixLogo src={pixLogo} alt="" aria-hidden="true" />
-              <span>CNPJ: 16.928.787/0001-96</span>
-              <CopyBtn onClick={copyPix} aria-live="polite">
-                {copied ? '✓ Copiado!' : 'Copiar chave'}
-                {copied && <CopyFeedback aria-hidden="true" />}
-              </CopyBtn>
-            </PixKey>
-          </PixCard>
-        </HelpSection>
+            <ItemsList>
+              <li>Roupas e calçados em bom estado — para o nosso bazar</li>
+              <li>Ração para cães e gatos</li>
+              <li>Medicamentos veterinários (verificar validade)</li>
+              <li>Materiais de higiene animal</li>
+            </ItemsList>
+          </HelpSection>
 
-        {/* 2 — Transferência */}
-        <HelpSection>
-          <SectionTitle>Transferência bancária</SectionTitle>
-          <BankCard>
-            <BankRow>
-              <span>Banco</span>
-              <strong>748 - Banco Cooperativo Sicredi S.A. (Bansicredi)</strong>
-            </BankRow>
-            <BankRow><span>Agência</span><strong>0179</strong></BankRow>
-            <BankRow><span>Conta</span><strong>81727-7</strong></BankRow>
-            <BankRow><span>Razão social</span><strong>RECANTO DOS ANIMAIS</strong></BankRow>
-            <BankRow><span>CNPJ</span><strong>16.928.787/0001-96</strong></BankRow>
-          </BankCard>
-        </HelpSection>
-
-        {/* 3 — Itens */}
-        <HelpSection>
-          <SectionTitle>
-            <FaBox aria-hidden="true" />
-            Doação de itens
-          </SectionTitle>
-          <p>
-            Você também pode contribuir com itens. Entre em contato pelo Instagram
-            ou e-mail para combinar a entrega:
-          </p>
-          <ItemsList>
-            <li>Roupas e calçados em bom estado — para o nosso bazar</li>
-            <li>Ração para cães e gatos</li>
-            <li>Medicamentos veterinários (verificar validade)</li>
-            <li>Materiais de higiene animal</li>
-          </ItemsList>
-        </HelpSection>
-
-        {/* 4 — Voluntariado */}
-        <HelpSection>
-          <SectionTitle>
-            <FaHeart aria-hidden="true" />
-            Seja voluntário
-          </SectionTitle>
-          <VolunteerCard>
-            <p>
-              Doe seu tempo, habilidades ou sua casa. Precisamos de voluntários para
-              acolher animais como lar temporário, ajudar em eventos, divulgar nas redes
-              sociais e muito mais. Fale com a gente:
-            </p>
-            <VolunteerLinks>
-              <VolunteerLink
-                href={INSTAGRAM_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <FaInstagram aria-hidden="true" />
-                Instagram
-              </VolunteerLink>
-              <VolunteerLink href={EMAIL_URL}>
-                <FaEnvelope aria-hidden="true" />
-                E-mail
-              </VolunteerLink>
-            </VolunteerLinks>
-          </VolunteerCard>
-        </HelpSection>
+          {/* 4 — Voluntariado */}
+          <HelpSection>
+            <SectionTitle>
+              <FaHeart aria-hidden="true" />
+              Seja voluntário
+            </SectionTitle>
+            <VolunteerCard>
+              <p>
+                Doe seu tempo, habilidades ou sua casa. Precisamos de
+                voluntários para acolher animais como lar temporário, ajudar em
+                eventos, divulgar nas redes sociais e muito mais. Fale com a
+                gente:
+              </p>
+              <VolunteerLinks>
+                <VolunteerLink
+                  href={INSTAGRAM_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <FaInstagram aria-hidden="true" />
+                  Instagram
+                </VolunteerLink>
+                <VolunteerLink href={EMAIL_URL}>
+                  <FaEnvelope aria-hidden="true" />
+                  E-mail
+                </VolunteerLink>
+              </VolunteerLinks>
+            </VolunteerCard>
+          </HelpSection>
+        </HelpGrid>
       </Content>
     </Layout>
   );

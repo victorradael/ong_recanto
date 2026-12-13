@@ -16,8 +16,11 @@ const Contacts: React.FC = () => {
         target="_blank"
         rel="noopener noreferrer"
       >
-        <FaMailBulk size="2rem" />
-        <p>Email</p>
+        <FaMailBulk aria-hidden="true" />
+        <p>
+          E-mail
+          <span>ongrecantodosanimais@gmail.com</span>
+        </p>
       </ContactCard>
 
       <ContactCard
@@ -25,8 +28,11 @@ const Contacts: React.FC = () => {
         target="_blank"
         rel="noopener noreferrer"
       >
-        <FaInstagram size="2rem" />
-        <p>Instagram</p>
+        <FaInstagram aria-hidden="true" />
+        <p>
+          Instagram
+          <span>@ong.recanto</span>
+        </p>
       </ContactCard>
 
       <ContactCard
@@ -34,8 +40,11 @@ const Contacts: React.FC = () => {
         target="_blank"
         rel="noopener noreferrer"
       >
-        <FaFacebookSquare size="2rem" />
-        <p>Facebook</p>
+        <FaFacebookSquare aria-hidden="true" />
+        <p>
+          Facebook
+          <span>Recanto dos Animais</span>
+        </p>
       </ContactCard>
 
       <ContactCard
@@ -43,8 +52,11 @@ const Contacts: React.FC = () => {
         target="_blank"
         rel="noopener noreferrer"
       >
-        <FaTwitter size="2rem" />
-        <p>Twitter</p>
+        <FaTwitter aria-hidden="true" />
+        <p>
+          Twitter
+          <span>@ongrecanto</span>
+        </p>
       </ContactCard>
     </Content>
   );

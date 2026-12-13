@@ -1,91 +1,88 @@
 import styled from 'styled-components';
 import theme from '../../utils/theme';
+import { blobRadius, brandCard } from '../../utils/brand';
 
 export const Content = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.2rem;
   width: 100%;
+  max-width: 860px;
+
+  @media (min-width: ${theme.breakpoints.tablet}) {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
 `;
 
 export const ContactCard = styled.a`
+  ${brandCard}
   display: flex;
-  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  background: ${theme.colors.primary};
-  box-shadow: -4px 10px 39px -1px rgba(0, 0, 0, 0.75);
-  margin-top: 0.8rem;
-  padding: 1rem 1.5rem;
-  border-radius: 0.4rem;
+  gap: 1.2rem;
+  padding: 1.3rem 1.4rem;
   text-decoration: none;
-  width: 90%;
-  max-width: 320px;
+  transition: transform 0.2s ease, border-color 0.2s, box-shadow 0.2s;
 
+  /* ícone dentro da mancha amarela da logo */
   svg {
-    color: ${theme.colors.ink};
-    width: 2.5rem;
-    height: 2.5rem;
-    margin-bottom: 0.5rem;
+    flex-shrink: 0;
+    width: 3.6rem;
+    height: 3.6rem;
+    padding: 0.85rem;
+    border-radius: ${blobRadius};
+    background: ${theme.colors.secondary};
+    border: 2px solid ${theme.colors.brown};
+    color: ${theme.colors.brown};
+    transition: transform 0.3s ease;
   }
 
   p {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    min-width: 0;
     margin: 0;
-    padding: 0;
-    color: ${theme.colors.ink};
-    font-weight: bold;
-    text-align: center;
-    font-size: 1.1rem;
-    line-height: 1.2;
+    font-family: ${theme.fonts.heading};
+    font-weight: 600;
+    font-size: 1.4rem;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: ${theme.colors.brown};
+    line-height: 1.1;
   }
 
-  transition: 0.2s ease-in-out;
+  span {
+    font-family: ${theme.fonts.body};
+    font-weight: 400;
+    font-size: 0.9rem;
+    letter-spacing: 0;
+    text-transform: none;
+    color: ${theme.colors.inkSoft};
+    overflow-wrap: anywhere;
+  }
 
   &:hover {
-    background: ${theme.colors.secondary};
-    transform: scale(1.02);
-    p {
-      color: ${theme.colors.ink};
-    }
+    transform: translateY(-3px);
+    border-color: ${theme.colors.brown};
+    box-shadow: 0 18px 32px -20px rgba(106, 71, 40, 0.7);
+
     svg {
-      color: ${theme.colors.ink};
+      transform: rotate(-8deg) scale(1.05);
     }
   }
 
-  @media (min-width: ${theme.breakpoints.tablet}) {
-    display: grid;
-    grid-template-columns: 4rem 1fr;
-    max-width: 500px;
-    padding: 1.5rem 2rem;
-    gap: 1.5rem;
-    align-items: center; /* Center vertically */
-
-    svg {
-        width: 3.5rem; /* Fixed width */
-        height: 3.5rem;
-        margin-bottom: 0;
-        justify-self: center;
-    }
-
-    p {
-        margin-left: 0;
-        text-align: left;
-        font-size: 1.5rem;
-    }
+  &:focus-visible {
+    outline: 3px solid ${theme.colors.primaryText};
+    outline-offset: 3px;
   }
 
-  @media (min-width: ${theme.breakpoints.desktop}) {
-     max-width: 600px;
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
 
-     svg {
-        width: 4rem;
-        height: 4rem;
-     }
-
-     p {
-        font-size: 1.8rem;
-     }
+    &:hover,
+    &:hover svg {
+      transform: none;
+    }
   }
 `;
